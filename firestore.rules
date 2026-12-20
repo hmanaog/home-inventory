@@ -1,0 +1,18 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /households/{household} {
+      // No write rule: the approved list is edited in the Firebase console only.
+      // For data below, name each subcollection. {document=**} here would also
+      // match the household record and open the approved list to writes.
+      allow get: if isApproved(household);
+    }
+
+    function isApproved(household) {
+      return request.auth.token.email_verified
+        && request.auth.token.email in
+          get(/databases/$(database)/documents/households/$(household)).data.approvedEmails;
+    }
+  }
+}
