@@ -59,6 +59,18 @@ This builds the app, then deploys it together with the database rules.
 
 Open the app at `https://<project id>.firebaseapp.com`. Prefer it to the `web.app` address, because sign-in also runs on `firebaseapp.com` and phone browsers restrict sign-in across two sites.
 
+### Take offline and bring back
+
+To take the site offline, for example while nobody works on the project:
+
+```sh
+npx firebase hosting:disable --project <project id>
+```
+
+Visitors then see "Site Not Found". The database, its rules and sign-in are untouched, so nothing is lost.
+
+To bring it back, deploy again: `npm run deploy`. Both commands need `npx firebase login` first.
+
 ### Check on the phones
 
 1. On an iPhone and on an Android phone, sign in with an approved account. The shopping list opens.
