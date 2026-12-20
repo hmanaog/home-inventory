@@ -1,5 +1,19 @@
 {
-  "firestore": { "rules": "firestore.rules" },
+  "firestore": {
+    "database": "(default)",
+    "location": "europe-west6",
+    "rules": "firestore.rules"
+  },
+  "hosting": {
+    "public": "dist",
+    "predeploy": "npm run build",
+    "headers": [
+      {
+        "source": "**",
+        "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+      }
+    ]
+  },
   "emulators": {
     "singleProjectMode": true,
     "auth": { "host": "127.0.0.1", "port": 9099 },

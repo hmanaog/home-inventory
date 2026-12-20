@@ -14,3 +14,8 @@
 - [ ] An unapproved account is refused on the deployed app
 
 Spec: `.scratch/home-inventory/spec.md`, stories 1-3
+
+## Comments
+
+- 2026-12-20: The household reports that the Firebase project exists and Google sign-in is enabled. Still to do: create the Firestore database (suggested location: Zurich, `europe-west6`; hard to change later), enter the approved emails, deploy, and test on both phones.
+- 2026-12-20: The agent's part is prepared: hosting configuration, `npm run deploy` (app and rules together) and the steps under "Put online" in `README.md`. Nothing has been deployed yet, so every box stays open. A person follows those steps, starting with the database and `.env.production`.
